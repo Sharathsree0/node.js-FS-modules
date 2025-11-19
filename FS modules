@@ -1,0 +1,47 @@
+const fs= require("fs")
+
+fs.mkdir("myfolder",(err)=>{
+    if(err){
+        console.log("error in creating folder")
+    }else{
+        console.log("folder created")
+    }
+});
+
+fs.writeFile("myfolder/info.text","hello sharath sree",(err)=>{
+    if(err){
+        console.log("error in writing")
+    }else{
+        console.log("data created")
+    }
+})
+
+fs.readFile("myfolder/info.text","utf8",(err,data)=>{
+    if(err){
+        console.log("error in reading")
+    }else{
+        console.log("content",data)
+    }
+})
+fs.writeFile("myfolder/info.text","this is updated content",(err)=>{
+    if(err){console.log("error in update")
+
+    }else{
+        console.log("updated")
+    }
+})
+fs.appendFile("myfolder/info.text","\n hello sharath sree",(err)=>{
+    if(err){
+        console.log("error in creating new line")
+    }else{
+        console.log("created the new line")
+    }
+})
+fs.unlink("myfolder/info.text",(err)=>{
+    if(err){
+        console.log("error in delete")
+    }else{
+        console.log("permanently deleted")
+    }
+})
+
